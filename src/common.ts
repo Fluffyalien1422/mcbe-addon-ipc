@@ -3,9 +3,9 @@
  */
 export enum IpcTypeFlag {
   Send = "0",
-  SendStream = "1",
+  // "1" and "3" were streamed sends and invokes, which are no longer
+  // supported. Don't reuse them: older routers still send them.
   Invoke = "2",
-  InvokeStream = "3",
 }
 
 export interface SendOptions {
@@ -17,10 +17,6 @@ export interface SendOptions {
    * The payload. Ensure this can be serialized to JSON, otherwise some data may be lost.
    */
   payload: SerializableValue;
-  /**
-   * Ignore (most) errors.
-   */
-  force?: boolean;
 }
 
 export interface InvokeOptions extends SendOptions {
@@ -28,13 +24,6 @@ export interface InvokeOptions extends SendOptions {
    * If `true`, {@link Failure}s will be thrown rather than returned.
    */
   throwFailures?: boolean;
-}
-
-/**
- * @internal
- */
-export interface InternalSendOptions extends SendOptions {
-  payload: string;
 }
 
 /**
